@@ -1,6 +1,6 @@
-# Versus App - Sistema de Coins
+# Versus App
 
-Una aplicación web completa con sistema de compra de coins con verificación manual por administradores.
+Aplicación web en Django y React para gestionar créditos (coins) con revisión manual de comprobantes. En la demostración, el usuario selecciona la cantidad, ve un QR simulado y adjunta una imagen. La transacción queda pendiente hasta que un administrador la aprueba o la rechaza. Si se aprueba, el saldo del usuario aumenta.
 
 ## Características
 
@@ -28,7 +28,7 @@ Una aplicación web completa con sistema de compra de coins con verificación ma
 - **Django CORS Headers**: Manejo de CORS para frontend
 
 ### Frontend
-- **React 18**: Biblioteca de JavaScript
+- **React 19**: Biblioteca de JavaScript
 - **TypeScript**: Tipado estático
 - **Tailwind CSS**: Framework de CSS
 - **Lucide React**: Iconos
@@ -38,61 +38,32 @@ Una aplicación web completa con sistema de compra de coins con verificación ma
 
 ### Prerrequisitos
 - Python 3.8+
-- Node.js 16+
-- npm o yarn
+- Node.js compatible con Vite 7 y npm
 
 ### Backend
 
-1. **Clonar el repositorio**
-```bash
-git clone <repository-url>
-cd versus-app
-```
+Desde la raíz del repositorio, crea un entorno virtual local e instala las dependencias. Ejecuta Django en el puerto 8001, que es el que usa la configuración de desarrollo del frontend.
 
-2. **Activar entorno virtual**
 ```bash
-source versus-app/bin/activate  # Linux/Mac
-# o
-versus-app\Scripts\activate     # Windows
-```
-
-3. **Instalar dependencias**
-```bash
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-```
-
-4. **Ejecutar migraciones**
-```bash
-python manage.py makemigrations
 python manage.py migrate
-```
-
-5. **Crear superusuario (administrador)**
-```bash
 python manage.py createsuperuser
-```
-
-6. **Ejecutar servidor de desarrollo**
-```bash
-python manage.py runserver
+python manage.py runserver 8001
 ```
 
 ### Frontend
 
-1. **Navegar al directorio frontend**
+En otra terminal, desde la raíz del repositorio:
+
 ```bash
 cd frontend
-```
-
-2. **Instalar dependencias**
-```bash
-npm install
-```
-
-3. **Ejecutar servidor de desarrollo**
-```bash
+npm ci
 npm run dev
 ```
+
+Abre la URL que imprime Vite. El archivo [api.ts](frontend/src/config/api.ts) usa `http://localhost:8001` en desarrollo y permite cambiar la URL mediante `VITE_API_BASE_URL`.
 
 ## Uso del Sistema
 
